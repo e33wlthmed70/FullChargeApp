@@ -5,6 +5,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract project
+        run: |
+          for f in *; do
+            if [ -f "$f" ] && [ "$f" != "README.md" ]; then
+              unzip -o "$f" -d extracted 2>/dev/null || tar -xf "$f" -C extracted 2>/dev/null || true
+            fi
+          done
+          if [ -d "extracted" ]; then
+            DIR=$(find extracted -name "settings.gradle*" -exec dirname {} \; | head -n 1)
+            if [ -n "$DIR" ]; then
+              cp -rf "$DIR"/* .
+            fi
+          fi
+          ls -la
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
