@@ -18,7 +18,7 @@ jobs:
               cp -rf "$DIR"/* .
             fi
           fi
-          ls -la
+          touch .env.example .env
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
